@@ -1,0 +1,144 @@
+/* Le numéro du blog. La une et la couverture partagent la même sérigraphie. */
+.journal7 .journal{align-items:baseline}
+.journal7 .journal .mono{margin-left:auto}
+.une,.cover7{display:grid;align-items:center;grid-template-columns:52% 43%;gap:5%}
+.une{border-top:2px solid;padding-top:3vw;margin-top:3.2vw}
+.une:active{transform:none}
+.une h3{margin:.35em 0;font-size:clamp(44px,5.6vw,114px);line-height:1.04}
+.une p,.cover7 p{max-width:48ch;font-size:clamp(19px,1.52vw,30px);letter-spacing:-.02em;line-height:1.43}
+.ouvrir{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;margin-top:20px;border-bottom:1.5px solid;font-weight:700}
+.ouvrir .arrow{width:26px;height:26px}
+.chrono{background:#ff5428;aspect-ratio:1;overflow:hidden;position:relative;isolation:isolate;width:100%}
+.chrono svg{display:block;width:100%;height:auto}
+.chrono .caseclock{transform-origin:300px 300px;transform:translateY(calc(var(--read,0)*45px)) rotate(calc(var(--read,0)*13deg))}
+.chrono .hand{transform-origin:0 0;transform:rotate(calc(67deg + var(--read,0)*246deg))}
+.une .chrono .hand,.une .chrono .caseclock{transition:transform .65s cubic-bezier(.15,.83,.2,1)}
+@media(hover:hover){
+ .une:hover .caseclock{transform:rotate(9deg) scale(1.05)}
+ .une:hover .hand{transform:rotate(272deg)}
+ .ouvrir:hover .arrow,.une:hover .arrow{transform:translateX(6px) rotate(var(--r))}
+}
+.une:focus-visible .hand{transform:rotate(272deg)}
+.dossier.post{width:auto;padding:var(--head) var(--pad) 8vw}
+.dossier .mono{margin:0}
+.dossier .folio{padding:4px 0}
+.progress7{position:fixed;top:calc(var(--head) - 4px);left:0;right:0;z-index:11;transform:scaleX(var(--part,0));transform-origin:left;height:4px;background:var(--color);pointer-events:none}
+.cover7{min-height:calc(100svh - var(--head) - 54px);padding:clamp(24px,3vw,60px) 0 clamp(42px,4.2vw,88px)}
+.affiche .dossier .cover7 h1{font-size:clamp(51px,min(6.6vw,10.6svh),150px);line-height:1.035;letter-spacing:-.025em;margin:.22em 0 .28em;text-wrap:balance;overflow-wrap:normal}
+.dossier .cover7 p{font-size:clamp(20px,1.65vw,32px);max-width:46ch}
+.paper7{display:grid;grid-template-columns:26% minmax(0,1fr);column-gap:8%;align-items:start;border-top:2px solid;padding-top:clamp(44px,5.85vw,126px);margin:0 auto;width:min(100%,1520px)}
+.sommaire7{position:sticky;top:calc(var(--head) + 32px);max-width:360px}
+.sommaire7 .mono{padding:16px 0;border-top:3px solid}
+.sommaire7 a{display:flex;align-items:center;justify-content:flex-start;gap:18px;border-top:1px solid var(--rule);min-height:clamp(46px,4vw,82px);font-size:clamp(16px,1.35vw,22px);transition:padding .24s,background .24s}
+.sommaire7 a span{font:400 13px ibm-plex-mono,monospace}
+.sommaire7 a[aria-current]{background:var(--ink);color:var(--paper);padding:0 12px}
+.sommaire7 a[aria-current] span{color:var(--color)}
+.sommaire7 a:hover{padding-left:12px}
+.copy7{min-width:0;width:min(100%,815px)}
+.part7{scroll-margin-top:36px;border-top:1px solid;padding:18px 0 clamp(64px,6.6vw,130px)}
+.affiche .dossier .part7 h2{font-size:clamp(51px,5.15vw,98px);margin:20px 0 30px;line-height:1.065}
+.copy7 p{font-size:clamp(19px,1.51vw,25px);line-height:1.58;max-width:64ch;letter-spacing:-.012em}
+.copy7 p a{display:inline;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+.copy7 p a:hover{text-decoration-color:var(--color)}
+.copy7 .last7{font-size:clamp(28px,2.4vw,45px);font-weight:bold;letter-spacing:-.035em;line-height:1.22;border-left:7px solid var(--color);padding-left:22px}
+.copy7 figure{margin:clamp(34px,3.8vw,72px) 0;padding:clamp(22px,2.4vw,54px);color:#171613;--ivory:#fff5da;--red7:#ff532b;--indigo:#203acb;--green7:#a2e8c1;background:var(--green7)}
+.copy7 figcaption{font-size:clamp(20px,1.75vw,32px);letter-spacing:-.03em;line-height:1.18;font-weight:700;margin-bottom:1.35em}
+.dossier figure p,.interval7 p,.sources7 p{font-size:clamp(16px,1.18vw,21px);line-height:1.48}
+.dossier figure p{margin:1.25em 0 0;max-width:64ch}
+.copy7 .path7{background:#2038ba;color:var(--ivory)}
+.schema7{display:grid;grid-template-columns:21% 58% 21%;align-items:center;text-align:center;padding:1em 0;font:400 clamp(23px,2.38vw,38px)/1.05 anton;text-transform:uppercase;position:relative}
+.fork7,.join7{background:var(--ivory);color:#171613;position:relative;padding:.7em 0;box-shadow:4px 4px 0 #161411;z-index:1}
+.lanes7{display:grid;gap:22px;position:relative;padding:0 20%}
+.lanes7:before{content:"";position:absolute;inset:14% 10%;border:2px solid var(--ivory);border-radius:1em}
+.lanes7:after{content:"";position:absolute;top:50%;height:2px;left:0;right:0;background:var(--ivory)}
+.lanes7 b{background:#a2e8c1;color:#171613;position:relative;z-index:1;padding:.46em 0;font-weight:400;border:2px solid #171613}
+.lanes7 b:nth-child(2){background:#ffc769}
+.lanes7 b:last-child{background:#ff6941}
+.lanes7 b:after{content:"";width:.43em;height:.43em;border-radius:50%;background:#ff5a24;position:absolute;top:50%;left:-27%;border:1.6px solid #171613;transform:translate(-50%,-50%)}
+.lanes7 b:nth-child(3):after{background:#a2e8c1}
+.copy7 .calib7{background:#f9dd47}
+.calib7>div{display:grid;grid-template-columns:1fr 1fr;border-block:1.5px solid}
+.calib7>div>div{display:grid;padding:20px 0;gap:8px}
+.calib7>div>div+div{border-left:1.5px solid;padding-left:13%}
+.calib7 strong,.gain7 strong,.offer7 strong{font:400 clamp(40px,5.4vw,102px)/1.15 anton;letter-spacing:-.02em}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.picks button{font-size:clamp(15px,1.2vw,21px);font-weight:700;min-height:46px;padding:4px 14px;border:1.6px solid #171613;transition:background .16s}
+.picks button:hover{background:#fff3d3}
+.picks button[aria-pressed=true]{color:#fff3d3;background:#171613}
+.gain7,.bar-title,.offer7>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gain7{align-items:flex-end;justify-content:flex-start;gap:16px;padding:28px 0;border-bottom:1px solid;flex-wrap:wrap}
+.gain7 span{padding-bottom:.42em}
+.bars7>div{margin-top:20px}
+.bar-title{font-size:clamp(16px,1.25vw,21px);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.track7{height:clamp(26px,2.6vw,53px);background:#17161316}
+.track7 i{display:block;height:100%;background:#171613;transform-origin:left;width:var(--width);transition:width .46s cubic-bezier(.24,.76,.14,1)}
+.bars7>div+div i{background:var(--indigo)}
+.dossier .annotation7{min-height:4.5em}
+.copy7 details{border-top:1px solid;margin-top:20px}
+.copy7 summary{cursor:pointer;padding:14px 0 4px;min-height:46px;font-weight:700}
+.copy7 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:clamp(14px,1.16vw,20px);margin-top:14px}
+.copy7 th,.copy7 td{padding:.7em .25em;border-block:1px solid #17161370}
+.copy7 th:first-child{text-align:left;padding-left:0}
+.copy7 td:last-child{padding-right:0}
+.copy7 .gap7{background:#ff5b32}
+.ruler7>div:not(.line7){display:flex;align-items:baseline;justify-content:space-between}
+.ruler7 strong{font:400 clamp(26px,3vw,54px)/1.1 anton}
+.line7{margin:8px 0 26px;background:#1716132b;position:relative;height:34px;border-inline:2px solid}
+.line7 i{display:block;position:absolute;inset:0 auto 0 41.65%;width:3.25%;background:var(--ivory);border:2px solid}
+.real7 i{left:0;width:91.2%;background:#171613}
+.real7{margin-bottom:8px}
+.scale7{font:400 clamp(12px,1vw,17px) ibm-plex-mono,monospace}
+.copy7 .offers7{background:#98b3ff}
+.offer7+.offer7{margin-top:24px;padding-top:24px;border-top:1px solid}
+.offer7 strong{font-size:clamp(34px,3.4vw,64px)}
+.stack7{height:clamp(34px,3.8vw,58px);width:var(--all);background:repeating-linear-gradient(-45deg,#161412 0 2px,transparent 2px 6px);border:2px solid;margin:9px 0;transform-origin:left}
+.stack7 i{width:var(--yes);height:100%;background:#1a35c9;border-right:2px solid}
+.interval7 ul{list-style:none;padding:0}
+.interval7 li{display:flex;justify-content:space-between;gap:6px;padding:7px 0}
+.part7 .interval7{margin-block:0 36px}
+.sources7{border-top:2px solid}
+.affiche .dossier .sources7 h2{font-size:clamp(34px,3vw,57px);margin:28px 0 18px}
+.copy7 .return-demo{margin-right:20px}
+@media(min-width:861px) and (max-height:620px){.sommaire7{position:static}}
+@media(max-width:860px){
+ .une,.cover7{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:24px 0 0;margin-top:20px}
+ .une .chrono,.cover7 .chrono{aspect-ratio:auto;height:clamp(228px,64vw,370px);display:grid;place-items:center}
+ .chrono svg{width:auto;height:100%;position:absolute}
+ .affiche .dossier .cover7 h1,.une h3{font-size:clamp(40px,10.9vw,76px);margin:14px 0 18px;line-height:1.06}
+ .cover7{margin-top:0;min-height:0;padding:14px 0 40px}
+ .dossier .cover7 p,.une p{font-size:clamp(18px,4.9vw,25px);line-height:1.4}
+ .cover7 .ouvrir{margin-top:10px}
+ .paper7{display:block;padding-top:32px}
+ .sommaire7{max-width:none;position:relative;top:0;display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-bottom:36px}
+ .sommaire7 .mono{grid-column:1/-1}
+ .sommaire7 a{font-size:clamp(14px,3.67vw,21px);gap:7px}
+ .sommaire7 a span{font-size:11px}
+ .sommaire7 a[aria-current]{padding:0 5px}
+ .dossier.post{padding-bottom:66px}
+ .affiche .dossier .part7 h2{font-size:clamp(41px,10vw,62px);margin:16px 0 22px}
+ .copy7 p{font-size:18px}
+ .copy7 figure{margin-inline:calc(-1 * var(--pad));padding:28px var(--pad)}
+ .copy7 figcaption{font-size:22px;margin-bottom:21px}
+ .schema7{font-size:clamp(18px,5.2vw,32px)}
+ .lanes7 b{padding:.6em 0}
+ .calib7 strong,.gain7 strong{font-size:clamp(43px,11.8vw,86px)}
+ .gain7{gap:6px 12px;padding:20px 0}
+ .gain7 span{font-size:15px;padding:0}
+ .dossier .annotation7{min-height:6em}
+ .picks button{padding:4px 9px;font-size:14px}
+ .offer7>div,.ruler7 b{font-size:15px}
+ .copy7 table{font-size:clamp(12px,3.5vw,16px)}
+ .interval7 li{font-size:15px}
+ .line7{height:27px}
+ .sommaire7 a:last-child{grid-column:1/-1}
+}
+@media(max-width:365px){
+ .picks button{font-size:13px;padding:4px 7px}
+ .copy7 figure{padding-block:22px}
+ .ruler7 b,.offer7>div,.interval7 li{font-size:14px}
+ .ruler7 strong{font-size:22px}
+ .sommaire7 a{font-size:13px}
+ .sommaire7 a span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.chrono .hand{transform:rotate(67deg)!important}.chrono .caseclock{transform:none!important}}
+:root:has(.dossier):not(.reading-ready){scroll-behavior:auto}

@@ -1,79 +1,46 @@
-# Julien Evrard — Portfolio (Next.js)
+# Julien Evrard · Affiche
 
-Implementation of the `Portfolio.dc.html` design handoff (Claude Design), built
-as a **Next.js 14** app (App Router) with the real `tardis_exterior_2005.glb`
-model loaded via Three.js.
+[Portfolio et blog](https://etsukow.com/) en français. Le générateur produit sept pages statiques, toutes les illustrations et les interactions sont locales. Aucun compte ni service externe n’est nécessaire pour essayer les démos.
 
-## Stack
-- **Next.js 14** (App Router, React 18)
-- **three** `0.134.0` + `GLTFLoader` (matches the prototype's Three.js version)
-- No CSS framework — the prototype's exact inline styles are preserved; global
-  styles, keyframes and `:hover` states live in `app/globals.css`.
+## Construire et vérifier
 
-## Structure
-```
-app/
-  layout.jsx        # root layout, metadata, fonts
-  page.jsx          # the page — static sections (server component)
-  globals.css       # base styles, keyframes, hover + reduced-motion rules
-components/
-  NavBar.jsx        # fixed nav + mobile burger / full-screen menu  (client)
-  SpaceBackground.jsx # star fields, planet, scroll parallax, work gallery (client)
-  Tardis.jsx        # the 3D GLB TARDIS on its scroll-driven waypoint path (client)
-  Demo.jsx          # interactive 3DS → pipeline → Discord mock (client)
-public/
-  tardis_exterior_2005.glb
+Avec Python 3.10 ou plus récent, sans paquet supplémentaire, depuis la racine du dépôt.
+
+```sh
+python3 build.py
+python3 check.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory out
 ```
 
-## What changed vs. the prototype
-- Dropped the Claude Design React runtime (`support.js`) for idiomatic Next.js
-  components; `sc-for` / `sc-if` / `{{ }}` became JSX + React state.
-- The prototype drew the TARDIS as a **procedural cube**. Here it's the real
-  **`tardis_exterior_2005.glb`**, auto-centred and scaled at load, driven along
-  the same six waypoints (hero → about → work → demo → music → contact) with
-  idle bob, yaw wobble and a pulsing roof lamp.
+Ouvrir [le site local](http://127.0.0.1:8000/). Le dossier de sortie est `out/`. Le contrôle vérifie les pages, les liens locaux, les ancres, les métadonnées et le plan du site. Les alias HTTP sont pris en charge par Nginx dans l’image de production.
 
-## Improvements added
-- **Embedded live site demo** — the "Portfolios in production" card (`/003`) has a
-  ▶ Live demo that opens a browser-chrome modal embedding **farah.etsukow.com**
-  in an iframe (`components/LiveSiteDemo.jsx`, rendered through a portal so the
-  cards' `backdrop-filter` doesn't trap it). ⚠️ The live site sends
-  `X-Frame-Options: SAMEORIGIN`; the farah repo's `nginx.conf` has been updated to
-  use `Content-Security-Policy: frame-ancestors` allowing `*.etsukow.com` +
-  `localhost:3000`, so **the embed goes live once farah is redeployed**. Verified
-  end-to-end against a local build of farah.
-- **TARDIS favicon** — `app/icon.svg`, a blue police box (Next auto-registers it).
-- **Selected work trimmed** to three coordinates (Luma3DS, sae_go, Portfolios).
-- **Real 3DS in the live demo** — the demo uses the actual `3ds-open.png` render
-  from the original portfolio (`public/3ds-open.png`). The two grey screens are
-  live overlays (positioned from the image's measured screen rects): the **top
-  screen** shows NOW PLAYING, the **bottom touch screen** is the tappable
-  cartridge menu.
-- **Section ("screen") scrolling** — `scroll-snap-type: y mandatory` +
-  `scroll-snap-stop: always` make each section a full screen that snaps one at a
-  time. The WORK section is a single screen whose project cards live on a
-  horizontal snap rail; a wheel redirect (`SpaceBackground.jsx → onWheel`) turns
-  a vertical wheel into horizontal panning until the rail ends, then releases to
-  the next section. On phones (≤820px) snapping is disabled (content stacks
-  taller than a screen) and natural scrolling returns.
-- **Materialise intro** — the TARDIS flickers/fades in on load (very Doctor Who).
-- **Readability scrim** — a soft dark + blur halo (`#tardisScrim`) tracks the
-  TARDIS's projected on-screen position every frame (`Tardis.jsx → updateScrim`),
-  sitting between the 3D canvas and the content. Wherever the ship passes under
-  text, the bright box is dimmed and blurred so the copy stays legible — without
-  affecting the rest of the page.
-- **`prefers-reduced-motion`** — idle 3D drift and CSS animations are paused for
-  visitors who request reduced motion.
-- Console easter egg preserved from the original.
-
-Verified in Chrome across hero / about / work / demo / music / contact and at
-mobile width (burger menu, single-column, native horizontal card scroll); the
-production build (`next build`) prerenders cleanly with no console errors.
-
-## Run
-```bash
-npm install
-npm run dev      # http://localhost:3000
-# or
-npm run build && npm start
+```sh
+docker build -t portfolio .
+docker run --rm -p 127.0.0.1:8000:80 portfolio
 ```
+
+La branche `main` alimente le workflow GitHub Actions de construction et de déploiement. Seul le contenu de `out/` est copié dans la racine web de l’image finale.
+
+## Modifier le site
+
+- `build.py` assemble les pages. `src/content.py`, `src/edition.py` et `src/recits.py` contiennent les projets et le parcours. `src/metadata.py` décrit les routes publiques.
+- [Luma3DS RPC](https://etsukow.com/luma.html) utilise `src/lab.py`, `assets/console.js` et `src/viewer.js`. Les jeux, les messages et l’activité Discord sont simulés. Le rendu de secours fonctionne sans WebGL.
+- [Jellyboxd](https://etsukow.com/jelly.html) présente l’interface de l’extension avec un film inventé et des réponses de test. [Particules](https://etsukow.com/particules.html) et [Farah](https://etsukow.com/farah.html) ont leurs interactions dans `assets/site.js`.
+- [Jujou](https://etsukow.com/jujou.html) utilise `src/token.py` et `assets/token.*`. Le livre illustre un exemple inventé. Le compteur estime un nombre de tokens à débit constant. Aucun appel au modèle.
+- [L’article Basalt-Sim](https://etsukow.com/basalt-sim.html) et ses graphiques sont dans `src/article.py` et `assets/article.*`. Le site ne contient que les explications, les résultats présentés et les exemples pédagogiques.
+- Le thème, le clavier et la réduction des animations sont gérés par les styles et les scripts dans `assets/`. Vérifier en particulier les deux thèmes, les volets au clavier, la console, le changement de format dans le jardin et le livre, puis les comparateurs du blog.
+
+Le lecteur 3D précompilé est fourni pour garder la construction hors ligne. Pour le reconstruire après une modification de `src/viewer.js`, utiliser Three.js 0.180.0 et esbuild 0.25.9.
+
+```sh
+npm install --no-save --package-lock=false three@0.180.0 esbuild@0.25.9
+npx --no-install esbuild src/viewer.js --bundle --minify --outfile=assets/viewer.js
+python3 build.py
+python3 check.py
+```
+
+## Crédits
+
+- [New Nintendo 3DS, VossaDova](https://sketchfab.com/3d-models/new-nintendo-3ds-34538d22dab54bf787246e03e32384b1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modèle GLB original, cadrage, éclairage, articulation et écrans adaptés dans le navigateur. Le visuel fixe de la console est issu de [la version précédente du portfolio](https://github.com/etsukow/portfolio/blob/6ecf4eafe2ccb4641abd9b2afb397aff9331c70d/public/3ds-open.webp).
+- [Three.js](assets/three-LICENSE.txt) sous licence MIT. [Anton](assets/anton-LICENSE.txt), [DM Sans](assets/dm-sans-LICENSE.txt) et [IBM Plex Mono](assets/ibm-plex-mono-LICENSE.txt) sous SIL Open Font License 1.1.
+- Menus du [portfolio de Farah](https://github.com/etsukow/portfolio-farah), captures de démonstration de [Jellyboxd](https://github.com/etsukow/jellyboxd) et particule du [projet d’IUT](https://github.com/etsukow/sae_go). Les créations présentées dans le portfolio de Farah lui appartiennent.

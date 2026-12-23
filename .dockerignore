@@ -1,7 +1,9 @@
-node_modules
-.next
-out
-.git
-.github
-npm-debug.log*
-.DS_Store
+**
+!Dockerfile
+!nginx.conf
+!build.py
+!check.py
+!src/
+!src/*.py
+!assets/
+!assets/*
