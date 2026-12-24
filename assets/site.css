@@ -864,3 +864,14 @@ html:has(#directory[open]){overflow:hidden}
  .walkhint{display:none}
 }
 :root:has(.farah):not(.garden-ready){scroll-behavior:auto}
+
+/* Farah — an active word rises toward the viewer, not out of the rail. */
+.farah #promenade .stops button{background:transparent;color:var(--wine);perspective:500px;gap:0;transform:none}
+.farah #promenade .stops button:hover,.farah #promenade .stops button[aria-current=true]{background:transparent;color:var(--wine)}
+.farah #promenade .stop-label{display:inline-grid;place-items:center;white-space:nowrap;transform-origin:center;transform:translateZ(0);transition:transform .32s cubic-bezier(.2,.8,.2,1),text-shadow .32s;position:relative;grid-template-areas:"word"}
+.farah #promenade .stop-label::before{content:attr(data-label);font-weight:700;visibility:hidden;grid-area:word;pointer-events:none}
+.farah #promenade .stop-label>span{grid-area:word}
+.farah #promenade .stops button[aria-current=true] .stop-label{font-weight:700;transform:translateZ(50px);text-shadow:0 2px 6px #6a183c38}
+.farah #promenade .stops button:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:4px}
+@media(max-width:540px){.farah #promenade .stops button[aria-current=true] .stop-label{transform:translateZ(35px)}}
+@media(prefers-reduced-motion:reduce){.farah #promenade .stops button[aria-current=true] .stop-label{transform:none;text-shadow:none}}

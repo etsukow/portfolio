@@ -27,7 +27,7 @@ def garden():
       ('Work','Étendre la galerie','Sur le site, la galerie occupe plus de place que les autres étapes. Le navigateur mesure la largeur réelle de l’ensemble.'),
       ('Café','Ralentir le regard','Les fleurs du premier plan filent plus vite que le texte. Le regard peut rester sur la page qui passe derrière elles.'),
       ('Contact','Sortir du jardin','Le dernier repère marque la fin du ruban. Sur le site mobile de Farah, les cinq étapes se lisent de haut en bas.')]
-    buttons=''.join(f'<button aria-label="{i+1} · {name}" data-stop="{i}">{name}</button>' for i,(name,_,_) in enumerate(slides))
+    buttons=''.join(f'<button aria-label="{i+1} · {name}" data-stop="{i}"><span class="stop-label" data-label="{name}"><span>{name}</span></span></button>' for i,(name,_,_) in enumerate(slides))
     pages=''.join(f'<div class="leaf"><div><span class="mono">0{i+1} / 05 · {name}</span><h2>{title}</h2><p>{body}</p></div><div class="print print{i}" aria-hidden="true"><i></i><b></b><em>{star if i==2 else ""}</em><s></s></div></div>' for i,(name,title,body) in enumerate(slides))
     return f"""<section id="promenade" aria-label="Le jardin en cinq étapes"><div class="pin">
 <div class="wander"><div class="mono">Farah / La promenade</div><a href="#mecanique">Passer {pointer(90)}</a></div>
